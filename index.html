@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Portfólio
+        Valen Morais
+    </title>
+</head>
+
+<body>
+
+    <div class="particulas"></div>
+
+    <nav class="navegacao">
+        <ul class="menu">
+            <li><a href="#inicio" class="menu-link">Início</a></li>
+            <li><a href="#sobre" class="menu-link">Sobre</a></li>
+            <li><a href="#projetos" class="menu-link">Projetos</a></li>
+            <li><a href="#contato" class="menu-link">Contato</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="inicio" class="cabecalho">
+            <img src="img/valentina.png" alt="Foto de perfil de Valen Morais" class="foto-perfil">
+            <h1>
+                Valen Morais
+            </h1>
+            <p class="cabecalho-subtitulo">Desenvolvedora Full Stack</p>
+
+        </section>
+
+        </section>
+
+        </section>
+
+        </section>
+    </main>
+
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">Olá! Eu sou Valentina Morais, desenvolvedora Fullstack apaixonada por criar
+                soluções web escaláveis e eficientes. Trabalho com JavaScript, TypeScript, React, Node.js, Python e
+                bancos de dados para transformar ideias em produtos digitais de impacto.
+
+                Atualmente, foco em Clean Code, arquitetura de sistemas e APIs REST, entregando projetos que unem
+                tecnologia, inovação e experiência do usuário.</p>
+
+        </div>
+
+    </section>
+
+    <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo">Meus Projetos</h2>
+        <div class="projetos-caixa">
+            <div class="projetos-card">
+                <img src="img/projeto1.png" alt="Imagem do Projeto 1" class="projetos-imagem">
+                <div class="caixa-textos-projeto"></div>
+                <h3 class="projetos-titulo">Sistema Inteligente de Gestão de Tickets</h3>
+                <p class="projetos-descricao">Foi criado como um projeto pessoal para treinamento e aplicação de
+                    conceitos voltados ao suporte técnico, facilitando o controle, acompanhamento e organização dos
+                    chamados de atendimento.</p>
+            </div>
+            <div class="projetos-card">
+                <div class="caixa-textos-projeto"></div>
+                <img src="img/projeto2.png" alt="Imagem do Projeto 2" class="projetos-imagem">
+                <h3 class="projetos-titulo">Gerador de Senhas</h3>
+                <p class="projetos-descricao">Aplicativo simples desenvolvido em Python com interface gráfica usando
+                    Tkinter para gerar senhas seguras e personalizadas.</p>
+            </div>
+            <div class="projetos-card">
+                <img src="img/projeto3.png" alt="Imagem do Projeto 3" class="projetos-imagem">
+
+                <h3 class="projetos-titulo">Gerenciador de Despesas</h3>
+                <p class="projetos-descricao">Sistema de gerenciamento de despesas pessoais</p>
+            </div>
+            <div class="projetos-card">
+                <img src="img/projeto4.png" alt="Imagem do Projeto 4" class="projetos-imagem">
+                <div class="caixa-textos-projeto">
+                    <h3 class="projetos-titulo">Tabuada Automática</h3>
+                    <p class="projetos-descricao">Projeto simples para gerar a tabuada de um número de forma automática
+                        e
+                        prática.</p>
+                </div>
+            </div>
+            <div class="projetos-card">
+                <img src="img/projeto5.png" alt="Imagem do Projeto 5" class="projetos-imagem">
+                <div class="caixa-textos-projeto">
+                    <h3 class="projetos-titulo">Conversor de Moedas</h3>
+                    <p class="projetos-descricao">Um simples e funcional conversor de moedas com interface gráfica,
+                        feito em
+                        Python.</p>
+                </div>
+            </div>
+    </section>
+
+    <section id="contato" class="contato"></section>
+    <h2 class="contato-titulo">Contato</h2>
+    <form class="formulario-contato" id="formulario" onsubmit="enviarWhats(event)">
+        <div class="grupo-form">
+            <input placeholder="Nome" class="campo-form" id="nome">
+
+        </div>
+
+        <div class="grupo-form">
+            <textarea class="campo-form" placeholder="Digite sua Mensagem" rows="4" id="mensagem"></textarea>
+        </div>
+
+        <button type="submit" class="botao-form">Enviar Mensagem</button>
+
+    </form>
+
+    <div class="campo-personalizado"></div>
+    </ul>
+    </div>
+    </section>
+    <script>
+        function enviarWhats(event) {
+            event.preventDefault(); // impede reload do form
+
+            const nome = document.getElementById('nome').value.trim();
+            const mensagem = document.getElementById('mensagem').value.trim();
+            const telefone = "5544999559800";
+
+            if (!nome || !mensagem) {
+                alert("Preencha seu nome e a mensagem!");
+                return;
+            }
+
+            const texto = `Olá! Meu nome é ${nome}. ${mensagem}`;
+            const url = `https://api.whatsapp.com/send?phone=${telefone}&text=${encodeURIComponent(texto)}`;
+
+            // abre WhatsApp em nova aba
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+
+</html>
